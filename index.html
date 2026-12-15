@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上线成功 · GitHub Pages 测试页</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;display:grid;place-items:center;
+    background:radial-gradient(900px 500px at 50% -10%,#16304a,#0a101c 65%,#060a12);
+    color:#e8eef9;font-family:system-ui,"Microsoft YaHei",sans-serif;padding:24px;
+  }
+  .card{
+    max-width:640px;width:100%;background:rgba(18,28,49,.85);
+    border:1px solid rgba(255,255,255,.1);border-radius:18px;
+    padding:34px 32px;box-shadow:0 30px 80px rgba(0,0,0,.5);text-align:center;
+  }
+  .ok{
+    display:inline-block;font-size:13px;letter-spacing:1.5px;color:#52d985;
+    border:1px solid rgba(82,217,133,.45);border-radius:999px;padding:4px 14px;margin-bottom:18px;
+  }
+  h1{font-size:32px;line-height:1.35;margin:0 0 12px;font-weight:800}
+  h1 em{font-style:normal;color:#ffb454}
+  p{color:#93a3bd;line-height:1.8;font-size:16px;margin:0 0 8px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+  .item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px 10px}
+  .item b{display:block;color:#e8eef9;font-size:14px;margin-bottom:4px}
+  .item span{color:#7d8ca6;font-size:12.5px;line-height:1.5}
+  button{
+    margin-top:8px;font-size:17px;padding:12px 28px;border-radius:12px;cursor:pointer;
+    border:1px solid rgba(255,180,84,.5);background:linear-gradient(160deg,#1d2f4d,#101b2e);
+    color:#ffb454;font-weight:700;font-family:inherit;transition:transform .12s,border-color .15s;
+  }
+  button:hover{border-color:#ffb454;transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  .count{font-size:15px;color:#93a3bd;margin-top:10px;min-height:22px}
+  .foot{margin-top:24px;font-size:12.5px;color:#5e6c84;line-height:1.9}
+  @media(max-width:520px){
+    .grid{grid-template-columns:1fr}
+    h1{font-size:25px}
+    .card{padding:26px 20px}
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <span class="ok">✓ 部署成功</span>
+    <h1>这个页面，已经<br>从你的 GitHub 仓库 <em>发到网上</em> 了</h1>
+    <p>你现在看到的，就是仓库里那个 <b>index.html</b>。<br>不需要服务器，不需要开电脑。</p>
+
+    <div class="grid">
+      <div class="item"><b>① 文件</b><span>仓库里的 index.html</span></div>
+      <div class="item"><b>② 发布</b><span>Settings → Pages 打开</span></div>
+      <div class="item"><b>③ 访问</b><span>所有人打开同一个链接</span></div>
+    </div>
+
+    <button id="btn" type="button">点我试试（证明 JS 在跑）</button>
+    <div class="count" id="count">还没点过</div>
+
+    <div class="foot">
+      这个文件是纯静态的：只有 HTML / CSS / JS。<br>
+      浏览器把它下载下来之后，自己解析、自己执行。
+    </div>
+  </main>
+
+<script>
+  let n = 0;
+  const btn = document.getElementById('btn');
+  const count = document.getElementById('count');
+  btn.addEventListener('click', () => {
+    n++;
+    count.textContent = '已点击 ' + n + ' 次 · 这个按钮的代码就在 index.html 里';
+  });
+</script>
+</body>
+</html>
